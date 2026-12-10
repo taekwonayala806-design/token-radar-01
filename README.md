@@ -23,9 +23,13 @@ registration or submission has been created. See "Before submission" below.
 
 One sealed snapshot: DefiLlama public protocols API
 (`https://api.llama.fi/protocols`), fetched **2026-11-14T01:18:33Z**,
-758 protocols at or above $5M TVL, watchlist floor $50M. The file is
-`input/snapshot.json` (sha256 `42a71213…9184393`, as listed in the kit's
-`kit.json`). Nothing in the board is invented: every TVL, category, chain,
+758 protocols at or above $5M TVL, watchlist floor $50M. At grading
+time the sealed snapshot is mounted at `/input/snapshot.json`
+(sha256 `42a71213…9184393`, as listed in the kit's `kit.json`); the
+repository carries no copy of it, so the entry is not judged on
+copied input data. For a local run, pass the kit's copy:
+`--input ../token-radar-01-kit/token-radar-01-kit/input/snapshot.json`.
+Nothing in the board is invented: every TVL, category, chain,
 7-day change and listing date comes from that file, and every row's token
 status is checked against it (market cap, CoinGecko id and symbol all null).
 
@@ -70,7 +74,6 @@ rather than risk ranking one. They are listed in `VALIDATION.md`.
 | `vendor/makefun-board.ts` | make.fun's dossier library, copied unmodified from the official kit (sha256 matches the kit's `kit.json`). |
 | `dashboard/` | Static page, no network: `index.html`, `app.css`, `app.js` (16 KB total). Sortable / filterable board, detail view per protocol, live-token view, model sandbox (re-ranks the page only). |
 | `screenshots/` | 3 real screenshots from the local dashboard in headless Chromium (1440×900, each under 512 KiB): board, detail view, filtered view. |
-| `input/snapshot.json` | The sealed snapshot, as shipped in the kit. |
 | `scripts/validate.mjs` | Board gate checks + held-out comps check; writes `VALIDATION.md`. |
 | `VALIDATION.md` | Check results, top 5, held-out numbers, excluded protocols. |
 | `BUILD_REPORT.md` | Build log: commands, results, what is still missing. |
@@ -83,7 +86,9 @@ browser for screenshots.
 
 ```sh
 # Build the output (mirrors the grader's /output)
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input input/snapshot.json
+# At grading time the snapshot is mounted at /input/snapshot.json;
+# locally, pass the kit's copy.
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input ../token-radar-01-kit/token-radar-01-kit/input/snapshot.json
 
 # Validate the board and re-run the held-out check
 node scripts/validate.mjs

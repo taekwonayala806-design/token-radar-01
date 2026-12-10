@@ -1,12 +1,26 @@
 // Validation for the token-radar entry. Run after main.ts:
-//   node scripts/validate.mjs
-// Reads input/snapshot.json and out/board.json, checks the gate's board
-// rules, re-runs the held-out comps check, and writes VALIDATION.md.
+//   node scripts/validate.mjs [--input <snapshot.json>]
+// Reads the snapshot (default: /input/snapshot.json at grading time,
+// else the kit's input/snapshot.json, else input/snapshot.json) and
+// out/board.json, checks the gate's board rules, re-runs the held-out
+// comps check, and writes VALIDATION.md.
 // Standard library only; exits 1 if any board check fails.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
-const snap = JSON.parse(readFileSync(new URL('../input/snapshot.json', import.meta.url), 'utf8'));
+const argInput = process.argv.find((a, i) => a === '--input' && process.argv[i + 1]);
+const candidates = [
+  argInput,
+  '/input/snapshot.json',
+  new URL('../../token-radar-01-kit/token-radar-01-kit/input/snapshot.json', import.meta.url),
+  new URL('../input/snapshot.json', import.meta.url),
+].filter(Boolean);
+const snapPath = candidates.find((p) => existsSync(p));
+if (!snapPath) {
+  console.error('validate: no snapshot found: pass --input <snapshot.json>');
+  process.exit(1);
+}
+const snap = JSON.parse(readFileSync(snapPath, 'utf8'));
 const boardDoc = JSON.parse(readFileSync(new URL('../out/board.json', import.meta.url), 'utf8'));
 const rows = boardDoc.rows;
 

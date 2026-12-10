@@ -1,5 +1,8 @@
 # Generated output (rebuilt by `node main.ts`)
 out/
+# Input snapshot (mounted at /input/snapshot.json at grading time;
+# the repo carries no copy of it)
+input/
 # Research notes (kept in the work directory, not part of the entry)
 skill.md
 requirements.json
