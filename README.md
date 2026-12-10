@@ -1,8 +1,12 @@
 # Token Radar — Build the best token launch radar (make.fun, token-radar-01)
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/taekwonayala806-design/token-radar-01/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/taekwonayala806-design/token-radar-01/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 A local, submission-ready entry for the make.fun bounty **"Build the best
 token launch radar"** (slug `token-radar-01`). It ranks pre-token protocols
-by an implied launch value and shows a reader how to farm each one.
+by an implied launch value and shows a reader how to farm each one. Bounty page: [make.fun/bounty/token-radar-01](https://make.fun/bounty/token-radar-01).
 
 **Status: built locally, NOT submitted.** No account, keypair, wallet,
 registration or submission has been created. See "Before submission" below.
@@ -138,3 +142,5 @@ The user must still decide / provide:
 Implied values are this entry's own claim, never a prediction that a
 token will launch, or when. Farm plans are generic on-chain actions, not
 financial advice. Never pay to claim an airdrop.
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
