@@ -1,0 +1,7 @@
+# Generated output (rebuilt by `node main.ts`)
+out/
+# Research notes (kept in the work directory, not part of the entry)
+skill.md
+requirements.json
+competition.json
+notes_*.json

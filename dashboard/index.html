@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<header>
+  <h1>Token Radar</h1>
+  <p class="sub">Pre-token protocols, ranked by what a launch would be worth — from one sealed DefiLlama snapshot.</p>
+  <p id="meta" class="meta">Loading…</p>
+</header>
+<main>
+  <section id="detail" class="detail" hidden></section>
+  <section class="controls" aria-label="Filter and sort">
+    <label>Search <input id="q" type="search" placeholder="Name or slug" autocomplete="off"></label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+    <label>Min TVL <select id="minTvl">
+      <option value="0">Any</option><option value="50000000">$50M</option><option value="100000000">$100M</option><option value="250000000">$250M</option>
+    </select></label>
+    <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+    <label>Sort <select id="sort">
+      <option value="implied">Implied value</option><option value="tvl">TVL</option><option value="growth">7-day growth</option><option value="age">Age</option><option value="name">Name</option>
+    </select></label>
+    <button id="liveBtn" type="button">Live tokens</button>
+  </section>
+  <section class="sandbox" aria-label="Model sandbox">
+    <h2>Model sandbox <span class="note">— changes re-rank this page only, not the submitted board</span></h2>
+    <label>Growth weight <input id="gw" type="range" min="0" max="1" step="0.05" value="0.5"> <output id="gwOut">0.50</output></label>
+    <label>Maturity floor <input id="mf" type="range" min="0.4" max="0.8" step="0.05" value="0.6"> <output id="mfOut">0.60</output></label>
+    <button id="resetSandbox" type="button">Reset</button>
+  </section>
+  <section id="board" aria-live="polite"></section>
+  <section id="live" class="live" hidden></section>
+  <section class="model" aria-label="How the model works">
+    <h2>How the model works</h2>
+    <p>Implied value = TVL × category multiple × growth multiplier × maturity multiplier × chain multiplier.</p>
+    <p>The category multiple is the median market-cap / TVL of the protocols in that category that already trade, shrunk toward the overall median and clamped to 0.08–0.35. It is computed from this snapshot at build time — no protocol name is ever special-cased. Growth uses the 7-day TVL change, clamped to −60%…+120%. Maturity rises with the days since DefiLlama first listed the protocol, up to three years. The chain multiplier adds up to 10% for TVL spread over several chains.</p>
+    <p>Implied values are this entry's own claim, never a prediction that a token will launch, or when. Farm plans are generic on-chain actions with costs and times; they are not financial advice. Never pay to claim an airdrop.</p>
+    <div id="comps"></div>
+  </section>
+</main>
+<footer>
+  <p>Data: DefiLlama public protocols API, snapshot as of the date above. Board covers the whole 40-protocol watchlist plus every other rankable pre-token protocol in the snapshot.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
